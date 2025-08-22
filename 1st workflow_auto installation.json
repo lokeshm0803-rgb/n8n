@@ -1,0 +1,150 @@
+{
+  "name": "1st workflow_auto installation",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Request Installation",
+        "formDescription": "Fill out this form for the installation then we reach out to you through e-mail",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "placeholder": "Enter your email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Date",
+              "fieldType": "date"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        -224,
+        -16
+      ],
+      "id": "17bee35c-79b1-49c5-a5c3-569ac99f3b52",
+      "name": "On form submission",
+      "webhookId": "e1b9f8f4-e4b9-4399-8149-52e206027cbf"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "31ccf7a4-05d7-4cb9-b746-028fda559ff8",
+              "leftValue": "={{ $json.Date }}",
+              "rightValue": "={{ $now.plus(7,days)}}",
+              "operator": {
+                "type": "dateTime",
+                "operation": "afterOrEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        -16
+      ],
+      "id": "f6a99192-47fb-4510-b5a1-46c33dd03d92",
+      "name": "is with in seven days ?"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        240,
+        160
+      ],
+      "id": "8f89bfc1-9bce-47e8-bc9e-9f577382df80",
+      "name": "To do"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C09BR4AT01F",
+          "mode": "list",
+          "cachedResultName": "all-asoft"
+        },
+        "text": "=new install request (with in 7 days)\nemail:{{ $json['Email'] }}\ninstalled date:{{ $json.Date }}",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        208,
+        -112
+      ],
+      "id": "85a15c83-9a9a-421a-bf3d-b699d9167f88",
+      "name": "Send a message",
+      "webhookId": "747a59ac-a0ba-4c76-996c-5f5eef43b616",
+      "credentials": {
+        "slackApi": {
+          "id": "du0PUBJBTEP5TedR",
+          "name": "Slack account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "is with in seven days ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "is with in seven days ?": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "To do",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b3800855-03a9-48af-9b45-f3c05a3780f4",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "48809f51fac6de520741d3a9d55056af1263f7fb0cd6cea453e5eb314159a24e"
+  },
+  "id": "f92WCcV2kZgqHQJY",
+  "tags": []
+}
